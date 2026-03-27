@@ -48,6 +48,36 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Smart Food Wastage Management System (Django App)
+
+Located at `artifacts/smart-food/`. A full-stack Django application for educational institutions.
+
+### Running
+- Workflow: "Start application" — `cd artifacts/smart-food && python manage.py runserver 0.0.0.0:8000`
+- URL: http://localhost:8000
+
+### Demo Credentials
+- Admin: `admin` / `admin123`
+- Student: `student1` / `student123`
+- NGO: `ngo1` / `ngo123`
+
+### Django Apps
+- `users` — Auth, registration, user profiles with roles (student/admin/ngo)
+- `meals` — Meal booking (breakfast/lunch/dinner), menu
+- `inventory` — Food stock management with expiry alerts
+- `waste` — Waste logging with image uploads and trend charts
+- `surplus` — Surplus food donation system with NGO workflow
+
+### Key Files
+- `smartfood/settings.py` — Django settings (SQLite, Bootstrap templates)
+- `smartfood/urls.py` — Root URL routing
+- `templates/base.html` — Base Bootstrap 5 template (green eco theme)
+- `templates/dashboard/` — Admin, canteen, student, NGO dashboards
+- `static/css/style.css` — Custom green-themed styles
+- `db.sqlite3` — SQLite database
+
+---
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)

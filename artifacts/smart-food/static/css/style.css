@@ -1,0 +1,80 @@
+:root {
+    --green-primary: #198754;
+    --green-light: #d1e7dd;
+}
+
+body {
+    background-color: #f8fffe;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.stat-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: 12px;
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(25,135,84,0.15) !important;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.navbar {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.table thead th {
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge {
+    font-weight: 500;
+    font-size: 0.78rem;
+    padding: 0.4em 0.75em;
+    border-radius: 6px;
+}
+
+.bg-success-subtle {
+    background-color: #d1e7dd !important;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+.nav-tabs .nav-link {
+    font-weight: 500;
+    border-radius: 8px 8px 0 0;
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border-color: #dee2e6;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--green-primary);
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2);
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+/* Print and eco theme accents */
+.text-eco { color: #198754; }
+.bg-eco { background-color: #198754; }

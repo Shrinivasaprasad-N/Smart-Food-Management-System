@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard - SmartFood{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold"><i class="bi bi-speedometer2 me-2 text-success"></i>Student Dashboard</h4>
+    <a href="/meals/book/" class="btn btn-success"><i class="bi bi-plus-circle me-1"></i>Book a Meal</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-3 stat-card">
+            <i class="bi bi-calendar-check fs-2 text-success"></i>
+            <h3 class="fw-bold text-success">{{ today_bookings.count }}</h3>
+            <p class="text-muted mb-0">Today's Bookings</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-3 stat-card">
+            <i class="bi bi-journal-check fs-2 text-primary"></i>
+            <h3 class="fw-bold text-primary">{{ bookings|length }}</h3>
+            <p class="text-muted mb-0">Recent Bookings</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-3 stat-card">
+            <i class="bi bi-leaf-fill fs-2 text-warning"></i>
+            <h3 class="fw-bold text-warning">Eco</h3>
+            <p class="text-muted mb-0">Green Contributor</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 fw-bold">
+                <i class="bi bi-clock-history me-2 text-success"></i>Recent Bookings
+            </div>
+            <div class="card-body p-0">
+                {% if bookings %}
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Meal</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.date }}</td>
+                        <td><span class="badge bg-success-subtle text-success">{{ booking.get_meal_type_display }}</span></td>
+                        <td>
+                            {% if booking.status == 'booked' %}
+                            <span class="badge bg-success">Booked</span>
+                            {% elif booking.status == 'cancelled' %}
+                            <span class="badge bg-danger">Cancelled</span>
+                            {% else %}
+                            <span class="badge bg-secondary">{{ booking.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if booking.status == 'booked' and booking.date >= today %}
+                            <a href="/meals/cancel/{{ booking.id }}/" class="btn btn-sm btn-outline-danger">Cancel</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-calendar-x fs-1"></i>
+                    <p class="mt-2">No bookings yet. <a href="/meals/book/" class="text-success">Book your first meal!</a></p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 fw-bold">
+                <i class="bi bi-info-circle me-2 text-success"></i>Quick Links
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="/meals/book/" class="btn btn-outline-success"><i class="bi bi-calendar-plus me-2"></i>Book Meal</a>
+                    <a href="/meals/menu/" class="btn btn-outline-success"><i class="bi bi-menu-button me-2"></i>View Menu</a>
+                    <a href="/surplus/" class="btn btn-outline-success"><i class="bi bi-gift me-2"></i>Surplus Food</a>
+                    <a href="/waste/" class="btn btn-outline-success"><i class="bi bi-trash me-2"></i>Waste Log</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

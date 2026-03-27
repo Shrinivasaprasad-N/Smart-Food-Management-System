@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Login - SmartFood{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <i class="bi bi-leaf-fill text-success fs-1"></i>
+                    <h3 class="fw-bold text-success mt-2">SmartFood</h3>
+                    <p class="text-muted">Smart Food Wastage Management System</p>
+                </div>
+                <h5 class="mb-3">Sign In</h5>
+                {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-danger">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </button>
+                </form>
+                <hr>
+                <p class="text-center mb-0">Don't have an account? <a href="/users/register/" class="text-success">Register here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
