@@ -84,3 +84,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = '/users/login/'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/users/login/'
+
+# Allow Replit domains for CSRF
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.janeway.repl.co',
+    'https://*.replit.dev',
+    'https://*.repl.co',
+    'http://localhost:8000',
+]
